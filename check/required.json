@@ -1,0 +1,236 @@
+[
+  {
+    "x": 113,
+    "y": 36,
+    "stem": "Copernicus_DSM_COG_10_N36_00_E113_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E113_00_DEM/Copernicus_DSM_COG_10_N36_00_E113_00_DEM.tif"
+  },
+  {
+    "x": 114,
+    "y": 36,
+    "stem": "Copernicus_DSM_COG_10_N36_00_E114_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E114_00_DEM/Copernicus_DSM_COG_10_N36_00_E114_00_DEM.tif"
+  },
+  {
+    "x": 115,
+    "y": 36,
+    "stem": "Copernicus_DSM_COG_10_N36_00_E115_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E115_00_DEM/Copernicus_DSM_COG_10_N36_00_E115_00_DEM.tif"
+  },
+  {
+    "x": 113,
+    "y": 37,
+    "stem": "Copernicus_DSM_COG_10_N37_00_E113_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E113_00_DEM/Copernicus_DSM_COG_10_N37_00_E113_00_DEM.tif"
+  },
+  {
+    "x": 114,
+    "y": 37,
+    "stem": "Copernicus_DSM_COG_10_N37_00_E114_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E114_00_DEM/Copernicus_DSM_COG_10_N37_00_E114_00_DEM.tif"
+  },
+  {
+    "x": 115,
+    "y": 37,
+    "stem": "Copernicus_DSM_COG_10_N37_00_E115_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E115_00_DEM/Copernicus_DSM_COG_10_N37_00_E115_00_DEM.tif"
+  },
+  {
+    "x": 116,
+    "y": 37,
+    "stem": "Copernicus_DSM_COG_10_N37_00_E116_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E116_00_DEM/Copernicus_DSM_COG_10_N37_00_E116_00_DEM.tif"
+  },
+  {
+    "x": 117,
+    "y": 37,
+    "stem": "Copernicus_DSM_COG_10_N37_00_E117_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E117_00_DEM/Copernicus_DSM_COG_10_N37_00_E117_00_DEM.tif"
+  },
+  {
+    "x": 113,
+    "y": 38,
+    "stem": "Copernicus_DSM_COG_10_N38_00_E113_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E113_00_DEM/Copernicus_DSM_COG_10_N38_00_E113_00_DEM.tif"
+  },
+  {
+    "x": 114,
+    "y": 38,
+    "stem": "Copernicus_DSM_COG_10_N38_00_E114_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E114_00_DEM/Copernicus_DSM_COG_10_N38_00_E114_00_DEM.tif"
+  },
+  {
+    "x": 115,
+    "y": 38,
+    "stem": "Copernicus_DSM_COG_10_N38_00_E115_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E115_00_DEM/Copernicus_DSM_COG_10_N38_00_E115_00_DEM.tif"
+  },
+  {
+    "x": 116,
+    "y": 38,
+    "stem": "Copernicus_DSM_COG_10_N38_00_E116_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E116_00_DEM/Copernicus_DSM_COG_10_N38_00_E116_00_DEM.tif"
+  },
+  {
+    "x": 117,
+    "y": 38,
+    "stem": "Copernicus_DSM_COG_10_N38_00_E117_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E117_00_DEM/Copernicus_DSM_COG_10_N38_00_E117_00_DEM.tif"
+  },
+  {
+    "x": 118,
+    "y": 38,
+    "stem": "Copernicus_DSM_COG_10_N38_00_E118_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E118_00_DEM/Copernicus_DSM_COG_10_N38_00_E118_00_DEM.tif"
+  },
+  {
+    "x": 113,
+    "y": 39,
+    "stem": "Copernicus_DSM_COG_10_N39_00_E113_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E113_00_DEM/Copernicus_DSM_COG_10_N39_00_E113_00_DEM.tif"
+  },
+  {
+    "x": 114,
+    "y": 39,
+    "stem": "Copernicus_DSM_COG_10_N39_00_E114_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E114_00_DEM/Copernicus_DSM_COG_10_N39_00_E114_00_DEM.tif"
+  },
+  {
+    "x": 115,
+    "y": 39,
+    "stem": "Copernicus_DSM_COG_10_N39_00_E115_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E115_00_DEM/Copernicus_DSM_COG_10_N39_00_E115_00_DEM.tif"
+  },
+  {
+    "x": 116,
+    "y": 39,
+    "stem": "Copernicus_DSM_COG_10_N39_00_E116_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E116_00_DEM/Copernicus_DSM_COG_10_N39_00_E116_00_DEM.tif"
+  },
+  {
+    "x": 117,
+    "y": 39,
+    "stem": "Copernicus_DSM_COG_10_N39_00_E117_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E117_00_DEM/Copernicus_DSM_COG_10_N39_00_E117_00_DEM.tif"
+  },
+  {
+    "x": 118,
+    "y": 39,
+    "stem": "Copernicus_DSM_COG_10_N39_00_E118_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E118_00_DEM/Copernicus_DSM_COG_10_N39_00_E118_00_DEM.tif"
+  },
+  {
+    "x": 119,
+    "y": 39,
+    "stem": "Copernicus_DSM_COG_10_N39_00_E119_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N39_00_E119_00_DEM/Copernicus_DSM_COG_10_N39_00_E119_00_DEM.tif"
+  },
+  {
+    "x": 113,
+    "y": 40,
+    "stem": "Copernicus_DSM_COG_10_N40_00_E113_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E113_00_DEM/Copernicus_DSM_COG_10_N40_00_E113_00_DEM.tif"
+  },
+  {
+    "x": 114,
+    "y": 40,
+    "stem": "Copernicus_DSM_COG_10_N40_00_E114_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E114_00_DEM/Copernicus_DSM_COG_10_N40_00_E114_00_DEM.tif"
+  },
+  {
+    "x": 115,
+    "y": 40,
+    "stem": "Copernicus_DSM_COG_10_N40_00_E115_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E115_00_DEM/Copernicus_DSM_COG_10_N40_00_E115_00_DEM.tif"
+  },
+  {
+    "x": 116,
+    "y": 40,
+    "stem": "Copernicus_DSM_COG_10_N40_00_E116_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E116_00_DEM/Copernicus_DSM_COG_10_N40_00_E116_00_DEM.tif"
+  },
+  {
+    "x": 117,
+    "y": 40,
+    "stem": "Copernicus_DSM_COG_10_N40_00_E117_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E117_00_DEM/Copernicus_DSM_COG_10_N40_00_E117_00_DEM.tif"
+  },
+  {
+    "x": 118,
+    "y": 40,
+    "stem": "Copernicus_DSM_COG_10_N40_00_E118_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E118_00_DEM/Copernicus_DSM_COG_10_N40_00_E118_00_DEM.tif"
+  },
+  {
+    "x": 119,
+    "y": 40,
+    "stem": "Copernicus_DSM_COG_10_N40_00_E119_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N40_00_E119_00_DEM/Copernicus_DSM_COG_10_N40_00_E119_00_DEM.tif"
+  },
+  {
+    "x": 113,
+    "y": 41,
+    "stem": "Copernicus_DSM_COG_10_N41_00_E113_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E113_00_DEM/Copernicus_DSM_COG_10_N41_00_E113_00_DEM.tif"
+  },
+  {
+    "x": 114,
+    "y": 41,
+    "stem": "Copernicus_DSM_COG_10_N41_00_E114_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E114_00_DEM/Copernicus_DSM_COG_10_N41_00_E114_00_DEM.tif"
+  },
+  {
+    "x": 115,
+    "y": 41,
+    "stem": "Copernicus_DSM_COG_10_N41_00_E115_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E115_00_DEM/Copernicus_DSM_COG_10_N41_00_E115_00_DEM.tif"
+  },
+  {
+    "x": 116,
+    "y": 41,
+    "stem": "Copernicus_DSM_COG_10_N41_00_E116_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E116_00_DEM/Copernicus_DSM_COG_10_N41_00_E116_00_DEM.tif"
+  },
+  {
+    "x": 117,
+    "y": 41,
+    "stem": "Copernicus_DSM_COG_10_N41_00_E117_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E117_00_DEM/Copernicus_DSM_COG_10_N41_00_E117_00_DEM.tif"
+  },
+  {
+    "x": 118,
+    "y": 41,
+    "stem": "Copernicus_DSM_COG_10_N41_00_E118_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E118_00_DEM/Copernicus_DSM_COG_10_N41_00_E118_00_DEM.tif"
+  },
+  {
+    "x": 119,
+    "y": 41,
+    "stem": "Copernicus_DSM_COG_10_N41_00_E119_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N41_00_E119_00_DEM/Copernicus_DSM_COG_10_N41_00_E119_00_DEM.tif"
+  },
+  {
+    "x": 114,
+    "y": 42,
+    "stem": "Copernicus_DSM_COG_10_N42_00_E114_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E114_00_DEM/Copernicus_DSM_COG_10_N42_00_E114_00_DEM.tif"
+  },
+  {
+    "x": 116,
+    "y": 42,
+    "stem": "Copernicus_DSM_COG_10_N42_00_E116_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E116_00_DEM/Copernicus_DSM_COG_10_N42_00_E116_00_DEM.tif"
+  },
+  {
+    "x": 117,
+    "y": 42,
+    "stem": "Copernicus_DSM_COG_10_N42_00_E117_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E117_00_DEM/Copernicus_DSM_COG_10_N42_00_E117_00_DEM.tif"
+  },
+  {
+    "x": 118,
+    "y": 42,
+    "stem": "Copernicus_DSM_COG_10_N42_00_E118_00_DEM",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E118_00_DEM/Copernicus_DSM_COG_10_N42_00_E118_00_DEM.tif"
+  }
+]

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="mountain.png"><meta name="theme-color"  content="#163f39"><title>山里灵活 0.7.1 · 京津冀三维地图</title>
+<link rel="stylesheet" href="maplibre-gl.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="peak" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M1 26 13 4l5.3 9.6L22 8l9 18H1Zm6-4h8l-2-4 3-2-3-5Zm11 0h7l-3.4-7Z" fill-rule="evenodd"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5M8 12h8m-4-4v8"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+</defs></svg>
+<main id="map" aria-label="京津冀地形图"></main>
+<canvas id="sections" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true" hidden></canvas>
+<div id="hud" hidden>
+  <button class="edge" id="pinEdge" aria-label="返回标记点" hidden><svg viewBox="-14 -14 28 28"><path d="M12 0L-9 -10L-5 0L-9 10Z"/></svg></button>
+  <button class="edge" id="gpsEdge" aria-label="返回定位点" hidden><svg viewBox="-14 -14 28 28"><path d="M12 0L-9 -10L-5 0L-9 10Z"/></svg></button>
+  <div id="left">
+    <div class="box bar">
+      <button id="home" title="返回世界原点潭柘寺" aria-label="返回世界原点潭柘寺" class="brand"><svg><use href="#peak"/></svg>山里灵活</button>
+      <form id="search"><input id="q" type="search" placeholder="搜索地名、山峰、村庄" autocomplete="off" aria-label="离线搜索">
+      <button title="搜索"><svg><use href="#glass"/></svg></button></form>
+    </div>
+    <section class="box panel" id="results" hidden></section>
+  </div>
+  <div class="box" id="coverage" hidden>此处缺高程 · 仅显示平面数据</div>
+  <div id="right">
+    <div class="box bar">
+      <button id="mode" title="切换平面与三维地形">3D</button>
+      <button id="settings" title="地图设置"><svg><use href="#stack"/></svg></button>
+    </div>
+    <section class="box panel" id="options" hidden>
+      <header>地图设置 · 0.7.1<button data-close title="关闭"><svg><use href="#cross"/></svg></button></header>
+      <div class="scenes" role="group" aria-label="固定对比视角">
+        <button data-scene="0" title="山脊与谷底">清水尖</button><button data-scene="1" title="穿山隧道">京蔚高速</button><button data-scene="2" title="近景光影">东灵山</button>
+      </div>
+      <label>远景雾 · 随缩放变化<input type="checkbox" id="fog"></label>
+      <label>山体光影<select id="lightMode"><option value="A">A　柔和</option><option value="B">B　清晰</option><option value="C">C　锐利</option><option value="off">关闭</option></select></label>
+      <div class="rule"></div>
+      <label>配色<select id="theme"><option value="autumn">燕山秋色</option><option value="ink">青山淡墨</option><option value="linen">亚麻地形</option><option value="meadow">高山草甸</option><option value="night">夜间</option></select></label>
+      <label>等高线<select id="contours"><option value="auto">自动</option><option value="dense">加密</option><option value="major">仅主线</option><option value="off">关闭</option></select></label>
+      <label>标注海拔数字<input type="checkbox" id="heights"></label>
+      <label>地形夸张<input id="factor" type="range" min="1" max="3" step=".25"><output id="times"></output></label>
+      <label>俯仰角<input id="pitch" type="range" min="0" max="68" step="1"><output id="degrees"></output></label>
+      <label>帧率上限<select id="fps"><option>30</option><option>60</option><option>120</option></select></label>
+      <label>渲染精度<select id="quality"><option value="low">省电</option><option value="auto">均衡</option><option value="high">清晰</option></select></label>
+      <label>性能监控<input type="checkbox" id="meter"></label><div class="scenes"><button id="snap">截取地图</button><button id="perf">性能基准</button></div><div class="rule"></div><div id="packinfo"></div>
+      <div class="links"><button id="manage">地图管理</button><button id="legendBtn">道路图例</button><button id="about">操作与来源</button></div>
+    </section>
+  </div>
+  <aside>
+    <button class="box" id="north" title="恢复正北"><div id="needle"><b>N</b><svg viewBox="0 0 26 30" style="stroke:none"><path fill="#e75d39" d="M13 0 24 28 13 21Z"/><path fill="currentColor" d="M13 0 2 28 13 21Z"/></svg></div></button>
+    <div class="box group">
+      <button id="guide" title="道路图例" aria-label="道路图例"><svg viewBox="0 0 24 24"><path d="M5 20c0-7 15-6 14-11S7 9 6 4" stroke-dasharray="2 3"/><circle cx="5" cy="19" r="2.4"/><circle cx="6" cy="4" r="2.4"/></svg></button>
+      <button id="plusBtn" title="放大"><svg><use href="#plus"/></svg></button>
+      <button id="minusBtn" title="缩小"><svg><use href="#minus"/></svg></button>
+    </div>
+    <button id="gps" class="box" title="定位与跟随"><svg><use href="#focus"/></svg></button>
+  </aside>
+  <div id="fixbar" class="box" hidden><span></span><button id="follow">跟随</button><button id="stop">停止</button></div>
+  <div id="point" class="box" hidden>
+    <button id="dismiss" title="取消选点"><svg><use href="#cross"/></svg></button>
+    <strong id="spot"></strong><div id="trailInfo" hidden></div><div id="alt"></div><div id="coords"></div>
+  </div>
+  <button id="stats" class="box" title="点击展开或收起性能详情" hidden></button><div id="scale"></div><button id="sources">© OpenStreetMap  ·  Copernicus DEM</button>
+</div>
+<div id="welcome">
+  <div class="poster">
+    <svg viewBox="0 0 340 135" class="art" aria-hidden="true">
+      <circle cx="239" cy="52" r="26" fill="#eb734e"/>
+      <path d="M0 87 52 54 81 74 121 44 164 76 188 60 238 84 290 42 340 75V135H0" fill="#aac4b7"/>
+      <path d="M0 79 32 66 78 95 111 76 154 95 207 69 260 96 296 74 340 94V135H0" fill="#578b7c"/>
+      <path d="M0 110 41 88 91 117 162 93 226 123 297 90 340 110V135H0" fill="#174b43"/>
+    </svg>
+    <div class="intro"><h1>山里灵活 <small>京津冀三维地图</small></h1>
+    <p id="intro">打开本地的「京津冀.bjmap」即可浏览。<br>也可以把地图包直接拖到这里。</p>
+    <button class="load primary">选择离线地图包</button>
+    <p class="minor">本地读取 · 无需账号或网络</p></div>
+  </div>
+</div>
+<input type="file" id="file" hidden>
+<dialog id="maps">
+<header>离线地图<button data-close title="关闭"><svg><use href="#cross"/></svg></button></header>
+<p class="minor">勾选要使用的地图，点击名称前往该区域。</p>
+<section id="packList"></section>
+<button class="primary load">＋ 加载新地图</button>
+<p id="storageNote">删除仅移除导入的本地副本，原文件不受影响。重叠区域优先使用最近导入的地图。</p>
+</dialog>
+<dialog id="legend">
+<header>道路图例<button data-close title="关闭"><svg><use href="#cross"/></svg></button></header>
+<h3>山径 · 路迹可辨识度</h3>
+<div class="keys">
+<span><i class="clear"></i>清晰</span><span><i class="mid"></i>一般</span>
+<span><i class="faint"></i>难辨或无迹</span><span><i class="unknown"></i>未知</span>
+</div>
+<p>点选山径可看原始等级。可辨识度描述路迹是否容易看清，坡度、通行权限和实际难度要另看。</p>
+<h3>其他道路</h3>
+<div class="keys">
+<span><i class="walk"></i>人行道</span><span><i class="steps"></i>台阶</span>
+<span><i class="cart"></i>机耕道等</span><span><i class="cycle"></i>自行车道</span>
+<span><i class="horse"></i>马道</span><span><i class="tunnel"></i>隧道示意</span>
+</div>
+<p>三维模式用半透明虚线标示隧道，前方另有山脊遮挡时隐藏相应线段。洞内高度按两端地表值估算。无高程处仅保留平面信息。点选海拔为地表读数。</p>
+</dialog>
+<dialog id="help"><header>关于山里灵活<button data-close title="关闭"><svg><use href="#cross"/></svg></button></header>
+<p>雾气按视线深度、镜头尺度和倾角连续变化，可在设置中关闭。坡面光影默认 B，可切换 A、C 或关闭。无高程区域的平面占位不代表真实地势。</p>
+<p>左键拖动平移，滚轮缩放。按住右键或 Ctrl + 左键，左右旋转、上下倾斜。触屏可双指捏合、旋转或同向上下滑动。点指北针回正，点左上角山形图标返回世界原点潭柘寺。</p>
+<p>点地图查海拔。读数使用原始高度比例，<span id="sampling">地表采样间距以地图包为准</span>。放大只能放大已有数据。点击右侧道路图例查看分类。点击路段可读路迹等级，未核实通行条件。</p>
+<p>卫星定位请使用安卓版。点定位后可选跟随，拖动地图退出跟随。橙箭头指向屏幕外的标记点，蓝箭头指向定位点，灰色表示上次定位。点箭头可返回对应位置。程序转入后台即停止定位。</p>
+<p>数据来自 Geofabrik 河北提取区（含北京、天津），边缘可能含邻省要素。OSM 为 2026-12-12 快照。© OpenStreetMap contributors, ODbL 1.0 · openstreetmap.org/copyright</p>
+<p lang="en">The terrain tiles and contour lines were produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+<p>依法或受委托负责 Copernicus 计划的组织不对 Copernicus WorldDEM-30 的任何使用承担责任。山里灵活 0.7.1 · 地图引擎基于 MapLibre GL JS 5.24.1，含本地绘制和交互修改。完整许可见 licenses 目录。</p>
+</dialog>
+<dialog id="lab">
+<header>固定路线基准<button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button></header>
+<p class="minor">清水尖环视、连续拉近、东灵山极近景，各 60 帧。统一使用秋色、光影 B、1.5 倍地形与 120 帧档位，保留当前渲染精度。运行时保持前台，结束后恢复视角。</p>
+<div class="scenes"><button id="standard">开启雾气运行</button><button id="clearRun">关闭雾气运行</button></div>
+<section id="numbers"></section><button id="exportLog" class="primary" hidden>导出逐帧日志</button>
+</dialog>
+<dialog id="snapshot"><header>地图截图<button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button></header>
+<img id="preview" alt="地图截图预览"><button id="exportShot" class="primary">保存 PNG</button></dialog>
+<div id="running" hidden><div class="box"><span></span><button id="cancelTest">停止</button></div></div>
+<div id="toast"  role="status" hidden></div>
+<script src="maplibre-gl.js"></script><script src="pack.js"></script><script src="layers.js"></script><script src="location.js"></script><script src="atlas.js"></script><script src="tunnels.js"></script><script src="compare.js"></script><script src="bench.js"></script><script src="app.js"></script><script src="edges.js"></script><script src="lab.js"></script>
+</body></html>
