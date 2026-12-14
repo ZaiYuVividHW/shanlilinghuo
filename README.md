@@ -39,4 +39,4 @@ Windows 和 Android 上的离线三维地图查看器。沿山径转动视角，
 
 [版本历史](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [数据与引擎许可](licenses/README.md) · [依赖许可](licenses/dependencies.txt)
 
-项目自有代码的开源许可证尚待确定。第三方代码及数据保留各自许可。
+项目自有代码采用 [MIT 许可证](LICENSE)。第三方代码及数据保留各自许可：MapLibre GL JS 见 licenses/MapLibre.txt，地图包中的 OpenStreetMap 矢量与 Copernicus 高程数据见[数据与引擎许可](licenses/README.md)，均不在 MIT 授权范围内。
